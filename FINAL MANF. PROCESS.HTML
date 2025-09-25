@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الدليل الشامل للعمليات الصناعية - تعريفات وأمثلة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #1a3a5f; /* لون أزرق غامق من الشعار */
+            --secondary-color: #4a7eb5; /* لون أزرق متوسط من الشعار */
+            --accent-color: #d9534f; /* لون أحمر من الشعار */
+            --light-color: #f0f4f8; /* لون فاتح متناسق */
+            --dark-color: #1a3a5f; /* نفس اللون الأساسي */
+            --success-color: #28a745; /* لون أخضر للنجاح */
+            --warning-color: #ffc107; /* لون أصفر للتحذير */
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1rem 0;
+            text-align: center;
+            margin-bottom: 2rem;
+            border-radius: 0 0 10px 10px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.07)"/></svg>');
+            background-size: cover;
+        }
+        
+        .company-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            margin-bottom: 1rem;
+        }
+        
+        .company-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .company-logo {
+            width: 200px; /* زيادة حجم الشعار */
+            height: 200px;
+            background-color: white;
+            border-radius: 8px; /* تغيير الشكل إلى مستطيل */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-left: 15px;
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            overflow: hidden; /* لمنع تجاوز الصورة للحاوية */
+        }
+        
+        .company-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* للحفاظ على نسبة الشعار */
+        }
+        
+        .company-name {
+            font-size: 1.4rem;
+            font-weight: bold;
+        }
+        
+        .company-contact {
+            font-size: 0.9rem;
+            text-align: left;
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+        
+        h2 {
+            color: var(--primary-color);
+            margin: 2rem 0 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--secondary-color);
+            position: relative;
+        }
+        
+        h2::after {
+            content: "";
+            position: absolute;
+            bottom: -2px;
+            right: 0;
+            width: 60px;
+            height: 2px;
+            background-color: var(--accent-color);
+        }
+        
+        h3 {
+            color: var(--secondary-color);
+            margin: 1.5rem 0 0.5rem;
+        }
+        
+        .process-category {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .process-category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .process-item {
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            border-left: 4px solid var(--secondary-color);
+            background-color: var(--light-color);
+            border-radius: 0 4px 4px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .process-item:hover {
+            border-left-color: var(--accent-color);
+            background-color: #e1e8ed; /* لون أفتح قليلاً عند التمرير */
+        }
+        
+        .process-name {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+        
+        .process-name h4 {
+            color: var(--dark-color);
+            font-size: 1.2rem;
+        }
+        
+        .process-name .english-name {
+            color: var(--accent-color);
+            font-weight: bold;
+            background-color: rgba(217, 83, 79, 0.1);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+        }
+        
+        .definition, .example {
+            margin-bottom: 0.5rem;
+        }
+        
+        .definition strong, .example strong {
+            color: var(--primary-color);
+        }
+        
+        .image-container {
+            height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 1rem 0;
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+            background: #f5f5f5;
+        }
+        
+        .image-container img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+        
+        .image-container:hover img {
+            transform: scale(1.05);
+        }
+        
+        .image-placeholder {
+            height: 200px;
+            background: linear-gradient(135deg, #ddd, #eee);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 1rem 0;
+            border-radius: 4px;
+            color: #777;
+            font-style: italic;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .image-placeholder::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(0,0,0,0.03)"/></svg>');
+            background-size: cover;
+        }
+        
+        .image-placeholder i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #aaa;
+        }
+        
+        .nav-container {
+            position: sticky;
+            top: 0;
+            background: white;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            border-radius: 0 0 10px 10px;
+        }
+        
+        .category-nav {
+            display: flex;
+            overflow-x: auto;
+            padding: 1rem;
+            justify-content: center;
+        }
+        
+        .category-nav a {
+            padding: 0.5rem 1rem;
+            margin: 0 0.3rem;
+            background-color: var(--light-color);
+            border-radius: 20px;
+            text-decoration: none;
+            color: var(--dark-color);
+            white-space: nowrap;
+            transition: all 0.3s ease;
+        }
+        
+        .category-nav a:hover {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 2rem 1rem;
+            background: linear-gradient(135deg, var(--dark-color), var(--primary-color));
+            color: white;
+            border-radius: 10px 10px 0 0;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            text-align: right;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin: 0 15px 20px;
+        }
+        
+        .footer-section h3 {
+            color: white;
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.3);
+            padding-top: 1.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .process-name {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .process-name .english-name {
+                margin-top: 0.3rem;
+            }
+            
+            .category-nav {
+                justify-content: flex-start;
+            }
+            
+            .company-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .company-info {
+                margin-bottom: 1rem;
+            }
+            
+            .company-contact {
+                text-align: center;
+            }
+            
+            .image-container {
+                height: 150px;
+            }
+        }
+        
+        .intro {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+        
+        .category-number {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background-color: var(--secondary-color);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-left: 0.5rem;
+        }
+        
+        .image-source {
+            font-size: 0.8rem;
+            color: #777;
+            text-align: center;
+            margin-top: 0.5rem;
+        }
+        
+        .search-container {
+            margin: 1rem 0;
+            text-align: center;
+        }
+        
+        .search-box {
+            padding: 0.8rem 1.2rem;
+            width: 100%;
+            max-width: 500px;
+            border: 2px solid #ddd;
+            border-radius: 30px;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        
+        .search-box:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(74, 126, 181, 0.2);
+        }
+        
+        .process-count {
+            text-align: center;
+            margin: 1rem 0;
+            color: var(--dark-color);
+            font-weight: bold;
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 2rem;
+            color: #777;
+            display: none;
+        }
+        
+        .highlight {
+            background-color: yellow;
+            font-weight: bold;
+        }
+        
+        .contact-info {
+            display: flex;
+            align-items: center;
+            margin: 5px 0;
+        }
+        
+        .contact-info i {
+            margin-left: 10px;
+            width: 20px;
+        }
+        
+        .fallback-icon {
+            font-size: 3rem;
+            color: #aaa;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="company-header">
+                <div class="company-info">
+                    <div class="company-logo">
+                        <img src="images/a.jpg" alt="شعار الشركة">
+                    </div>
+                    <div class="company-name">المستشار الذكي لخدمات التصنيع SmartCllr for manufactring services </div>
+                </div>
+                <div class="company-contact">
+                    <div class="contact-info">
+                        <i class="fab fa-whatsapp"></i>
+                        <span>8615824215449+</span>
+                    </div>
+                    <div class="contact-info">
+                        <i class="fab fa-weixin"></i>
+                        <span>hamzahezan@.qq</span>
+                    </div>
+                </div>
+            </div>
+            <h1>الدليل الشامل للعمليات الصناعية</h1>
+            <p>تعريفات شاملة وأمثلة توضيحية للعمليات الصناعية المختلفة</p>
+        </div>
+    </header>
+
+    <div class="nav-container">
+        <div class="container category-nav">
+            <a href="#material-prep">تحضير المواد</a>
+            <a href="#shaping">عمليات التشكيل</a>
+            <a href="#subtraction">عمليات الإزالة</a>
+            <a href="#joining">عمليات الربط</a>
+            <a href="#enhancement">تحسين الخصائص</a>
+            <a href="#finishing">عمليات التشطيب</a>
+            <a href="#additive">التصنيع بالإضافة</a>
+            <a href="#flow">أنظمة التدفق</a>
+            <a href="#digital">العمليات الرقمية</a>
+            <a href="#validation">عمليات التحقق</a>
+            <a href="#storage">التخزين والتغليف</a>
+            <a href="#separation">عمليات الفصل</a>
+            <a href="#purification">عمليات التنقية</a>
+            <a href="#thermal">عمليات حرارية</a>
+            <a href="#chemical">تفاعلات كيميائية</a>
+            <a href="#transport">عمليات النقل</a>
+            <a href="#conversion">عمليات التحويل</a>
+            <a href="#other">عمليات أخرى</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="search-container">
+            <input type="text" id="searchInput" class="search-box" placeholder="ابحث عن عملية صناعية...">
+        </div>
+        <div id="processCount" class="process-count">إجمالي العمليات: 62 عملية</div>
+        <div id="noResults" class="no-results">لم يتم العثور على نتائج</div>
+
+        <section class="intro">
+            <h2>مقدمة</h2>
+            <p>تشمل العمليات الصناعية مجموعة واسعة من التقنيات والأساليب المستخدمة في تحويل المواد الخام إلى منتجات نهائية. هذا الدليل يقدم نظرة شاملة على أهم هذه العمليات، مع تعريفات واضحة وأمثلة عملية من الصناعات المختلفة. تم تنظيم العمليات في فئات رئيسية لتسهيل الوصول إلى المعلومات المطلوبة.  ( الدليل لا يشمل جميع العمليات الصناعية ويتم تطويره بشكل مستمر )</p>
+        </section>
+
+        <!-- فئة جديدة: تحضير المواد -->
+        <section id="material-prep" class="process-category">
+            <h2><span class="category-number">1</span> تحضير المواد (Material Preparation)</h2>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>الخلط</h4>
+                    <span class="english-name">Mixing</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> عملية دمج مادتين أو أكثر للحصول على خليط متجانس.</div>
+                <div class="example"><strong>مثال:</strong> خلط المواد الخام في صناعة الأسمنت، تحضير الخلطات الكيميائية.</div>
+                <div class="image-container">
+                    <img src="images/1.gif" alt="صورة توضيحية لعملية الخلط" onerror="handleImageError(this, 'fas fa-blender')">
+                </div>
+            </div>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>التذويب</h4>
+                    <span class="english-name">Melting</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> تحويل المادة من الحالة الصلبة إلى الحالة السائلة بالتسخين.</div>
+                <div class="example"><strong>مثال:</strong> صهر المعادن، إذابة البلاستيك للقولبة.</div>
+                <div class="image-container">
+                    <img src="images/2.gif" alt="صورة توضيحية لعملية التذويب" onerror="handleImageError(this, 'fas fa-fire')">
+                </div>
+            </div>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>التجميد</h4>
+                    <span class="english-name">Freezing</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> تحويل المادة من الحالة السائلة إلى الصلبة بالتبريد.</div>
+                <div class="example"><strong>مثال:</strong> تجميد الأغذية، تصلب السبائك المعدنية.</div>
+                <div class="image-container">
+                    <img src="images/3.gif" alt="صورة توضيحية لعملية التجميد" onerror="handleImageError(this, 'fas fa-snowflake')">
+                </div>
+            </div>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>الطحن</h4>
+                    <span class="english-name">Grinding</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> تكسير المواد إلى جزيئات أصغر باستخدام قوى ميكانيكية.</div>
+                <div class="example"><strong>مثال:</strong> طحن الحبوب، تحضير المساحيق الكيميائية.</div>
+                <div class="image-container">
+                    <img src="images/4.gif" alt="صورة توضيحية لعملية الطحن" onerror="handleImageError(this, 'fas fa-mortar-pestle')">
+                </div>
+            </div>
+        </section>
+
+        <section id="shaping" class="process-category">
+            <h2><span class="category-number">2</span> عمليات التشكيل (Shaping Processes)</h2>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>الصب</h4>
+                    <span class="english-name">Casting</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> عملية صب المواد المنصهرة في قوالب للحصول على شكل معين بعد التصلب.</div>
+                <div class="example"><strong>مثال:</strong> صنع مكابس السيارات، أجزاء المحركات.</div>
+                <div class="image-container">
+                    <img src="images/5.gif" alt="عملية الصب في المصانع" onerror="handleImageError(this, 'fas fa-industry')">
+                </div>
+            </div>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>الصب الرملي</h4>
+                    <span class="english-name">Sand Casting</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> استخدام رمل خاص كقالب لصب المعادن المنصهرة.</div>
+                <div class="example"><strong>مثال:</strong> صنع قطع غيار كبيرة الحجم.</div>
+                <div class="image-container">
+                    <img src="images/6.gif" alt="صورة توضيحية لعملية الصب الرملي" onerror="handleImageError(this, 'fas fa-industry')">
+                </div>
+            </div>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>القولبة بالحقن</h4>
+                    <span class="english-name">Injection Molding</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> حقن material منصهر في قالب تحت ضغط عالي.</div>
+                <div class="example"><strong>مثال:</strong> صنع ألعاب الأطفال، عبوات البلاستيك.</div>
+                <div class="image-container">
+                    <img src="images/7.gif" alt="صورة توضيحية لعملية القولبة بالحقن" onerror="handleImageError(this, 'fas fa-industry')">
+                </div>
+            </div>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>التطريق</h4>
+                    <span class="english-name">Forging</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> تشكيل المعدن بالتسخين ثم الطرق عليه.</div>
+                <div class="example"><strong>مثال:</strong> صنع أدوات النجارة، أجزاء المحركات.</div>
+                <div class="image-container">
+                    <img src="images/8.gif" alt="صورة توضيحية لعملية التطريق" onerror="handleImageError(this, 'fas fa-industry')">
+                </div>
+            </div>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>البثق</h4>
+                    <span class="english-name">Extrusion</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> دفع material من خلال فتحة لإنشاء مقطع مستمر.</div>
+                <div class="example"><strong>مثال:</strong> صنع الأنابيب، القضبان البلاستيكية.</div>
+                <div class="image-container">
+                    <img src="images/9.gif" alt="صورة توضيحية لعملية البثق" onerror="handleImageError(this, 'fas fa-industry')">
+                </div>
+            </div>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>السحب</h4>
+                    <span class="english-name">Drawing</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> سلك material عبر فتحة لتقليل قطره وزيادة طوله.</div>
+                <div class="example"><strong>مثال:</strong> صنع الأسلاك المعدنية، الأنابيب الدقيقة.</div>
+                <div class="image-container">
+                    <img src="images/10.gif" alt="صورة توضيحية لعملية السحب" onerror="handleImageError(this, 'fas fa-industry')">
+                </div>
+            </div>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>الغزل</h4>
+                    <span class="english-name">Spinning</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> تشكيل الألواح المعدنية عن طريق الدوران والضغط.</div>
+                <div class="example"><strong>مثال:</strong> صنع الأطباق المعدنية، الخزانات.</div>
+                <div class="image-container">
+                    <img src="images/11.gif" alt="صورة توضيحية لعملية الغزل" onerror="handleImageError(this, 'fas fa-industry')">
+                </div>
+            </div>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>التدوير</h4>
+                    <span class="english-name">Rolling</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> تشكيل المعادن عن طريق ضغطها بين أسطوانتين دوارتين.</div>
+                <div class="example"><strong>مثال:</strong> صنع الصفائح المعدنية، القضبان.</div>
+                <div class="image-container">
+                    <img src="images/12.gif" alt="صورة توضيحية لعملية التدوير" onerror="handleImageError(this, 'fas fa-industry')">
+                </div>
+            </div>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>الطعج</h4>
+                    <span class="english-name">Bending</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> ثني المواد لتشكيل زوايا ومنحنيات.</div>
+                <div class="example"><strong>مثال:</strong> صنع الأقواس المعدنية، هياكل الأثاث.</div>
+                <div class="image-container">
+                    <img src="images/13.gif" alt="صورة توضيحية لعملية الطعج" onerror="handleImageError(this, 'fas fa-industry')">
+                </div>
+            </div>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>التشكيل</h4>
+                    <span class="english-name">Forming</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> تغيير شكل المادة دون إزالة أي جزء منها.</div>
+                <div class="example"><strong>مثال:</strong> تشكيل الصفائح المعدنية، البلاستيك.</div>
+                <div class="image-container">
+                    <img src="images/14.gif" alt="صورة توضيحية لعملية التشكيل" onerror="handleImageError(this, 'fas fa-industry')">
+                </div>
+            </div>
+        </section>
+
+        <section id="subtraction" class="process-category">
+            <h2><span class="category-number">3</span> عمليات الإزالة (Subtraction Processes)</h2>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>الخرط</h4>
+                    <span class="english-name">Turning</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> إزالة material من جسم دوار باستخدام أداة قطع.</div>
+                <div class="example"><strong>مثال:</strong> صنع الأعمدة، المسامير.</div>
+                <div class="image-container">
+                    <img src="images/15.gif" alt="صورة توضيحية لعملية الخرط" onerror="handleImageError(this, 'fas fa-cog')">
+                </div>
+            </div>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>التفريز</h4>
+                    <span class="english-name">Milling</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> إزالة material باستخدام أداة دوارة متعددة الحواف.</div>
+                <div class="example"><strong>مثال:</strong> صنع التروس، تجاويف القوالب.</div>
+                <div class="image-container">
+                    <img src="images/16.gif" alt="صورة توضيحية لعملية التفريز" onerror="handleImageError(this, 'fas fa-cog')">
+                </div>
+            </div>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>الصقل</h4>
+                    <span class="english-name">Grinding</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> إزالة material باستخدام عجلة كاشطة لتحقيق دقة عالية.</div>
+                <div class="example"><strong>مثال:</strong> تنعيم الأسطح، شحذ الأدوات.</div>
+                <div class="image-container">
+                    <img src="images/17.gif" alt="صورة توضيحية لعملية الصقل" onerror="handleImageError(this, 'fas fa-cog')">
+                </div>
+            </div>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>القشط</h4>
+                    <span class="english-name">Planing</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> إزالة material من الأسطح المسطحة باستخدام أداة قطع.</div>
+                <div class="example"><strong>مثال:</strong> تسوية الأسطح الخشبية والمعدنية.</div>
+                <div class="image-container">
+                    <img src="images/18.gif" alt="صورة توضيحية لعملية القشط" onerror="handleImageError(this, 'fas fa-cog')">
+                </div>
+            </div>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>القص بالليزر</h4>
+                    <span class="english-name">Laser Cutting</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> قطع material باستخدام شعاع ليزر عالي الطاقة.</div>
+                <div class="example"><strong>مثال:</strong> قص الصفائح المعدنية، النقوش الدقيقة.</div>
+                <div class="image-container">
+                    <img src="images/19.gif" alt="صورة توضيحية لعملية القص بالليزر" onerror="handleImageError(this, 'fas fa-cog')">
+                </div>
+            </div>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>القص بالماء</h4>
+                    <span class="english-name">Water Jet Cutting</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> قطع material باستخدام تيار ماء عالي الضغط.</div>
+                <div class="example"><strong>مثال:</strong> قطع الرخام، المعادن، الزجاج.</div>
+                <div class="image-container">
+                    <img src="images/20.gif" alt="صورة توضيحية لعملية القص بالماء" onerror="handleImageError(this, 'fas fa-tint')">
+                </div>
+            </div>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>القص بالسلك الكهربي</h4>
+                    <span class="english-name">Wire EDM</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> قطع material باستخدام سلك رفيع وتفريغ كهربائي.</div>
+                <div class="example"><strong>مثال:</strong> قطع القوالب الدقيقة، الأشكال المعقدة.</div>
+                <div class="image-container">
+                    <img src="images/21.gif" alt="صورة توضيحية لعملية القص بالسلك الكهربي" onerror="handleImageError(this, 'fas fa-bolt')">
+                </div>
+            </div>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>القص باللكم</h4>
+                    <span class="english-name">Punching</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> إزالة أجزاء من material باستخدام أداة قطع.</div>
+                <div class="example"><strong>مثال:</strong> صنع الثقوب في الصفائح المعدنية.</div>
+                <div class="image-container">
+                    <img src="images/22.gif" alt="صورة توضيحية لعملية القص باللكم" onerror="handleImageError(this, 'fas fa-hard-hat')">
+                </div>
+            </div>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>الثقب</h4>
+                    <span class="english-name">Drilling</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> إنشاء ثقوب في material باستخدام أداة دوارة.</div>
+                <div class="example"><strong>مثال:</strong> ثقب المعادن، الخشب، البلاستيك.</div>
+                <div class="image-container">
+                    <img src="images/23.gif" alt="صورة توضيحية لعملية الثقب" onerror="handleImageError(this, 'fas fa-digging')">
+                </div>
+            </div>
+        </section>
+
+            <section id="joining" class="process-category">
+            <h2><span class="category-number">4</span> عمليات الربط (Joining Processes)</h2>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>اللحام</h4>
+                    <span class="english-name">Welding</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> ربط قطع معدنية بصهر الأطراف وإضافة material ملء.</div>
+                <div class="example"><strong>مثال:</strong> صنع الهياكل المعدنية، الأنابيب.</div>
+                <div class="image-placeholder">
+<img src="images/24.gif" alt="صورة توضيحية لعملية اللحام" onerror="handleImageError(this, 'fas fa-digging')">
+
+                </div>
+            </div>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>اللحام بالنحاس</h4>
+                    <span class="english-name">Brazing</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> ربط المعادن باستخدام سبيكة نحاسية كموصل.</div>
+                <div class="example"><strong>مثال:</strong> صنع المشغولات النحاسية، أنظمة التبريد.</div>
+                <div class="image-placeholder">
+<img src="images/25.gif" alt="صورة توضيحية لعملية اللحام بالنحاس" onerror="handleImageError(this, 'fas fa-digging')">
+
+                                   </div>
+            </div>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>الربط باللاصق</h4>
+                    <span class="english-name">Adhesive Bonding</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> ربط المواد باستخدام مواد لاصقة خاصة.</div>
+                <div class="example"><strong>مثال:</strong> صنع الأثاث، الأجزاء البلاستيكية.</div>
+                <div class="image-placeholder">
+<img src="images/26.jpg" alt="صورة توضيحية لعملية الربط باللاصق" onerror="handleImageError(this, 'fas fa-digging')">
+                                   </div>
+            </div>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>البرشمة</h4>
+                    <span class="english-name">Riveting</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> ربط الأجزاء باستخدام مسامير برشام.</div>
+                <div class="example"><strong>مثال:</strong> صنع الطائرات، الجسور المعدنية.</div>
+                <div class="image-placeholder">
+<img src="images/27.gif" alt="صورة توضيحية لعملية البرشمة" onerror="handleImageError(this, 'fas fa-digging')">
+                                    </div>
+            </div>
+        </section>
+
+        <section id="enhancement" class="process-category">
+            <h2><span class="category-number">5</span> تحسين الخصائص (Property Enhancement)</h2>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>المعالجة الحرارية</h4>
+                    <span class="english-name">Heat Treatment</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> تسخين المعادن وتبريدها بطريقة محكومة لتغيير خصائصها.</div>
+                <div class="example"><strong>مثال:</strong> زيادة صلادة الفولاد، تحسين المتانة.</div>
+                <div class="image-placeholder">
+<img src="images/28.gif" alt="صورة توضيحية لعملية المعالجة الحرارية" onerror="handleImageError(this, 'fas fa-digging')">
+
+                </div>
+            </div>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>التليين</h4>
+                    <span class="english-name">Annealing</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> تسخين المعدن ثم تبريده ببطء لتخفيف الإجهادات.</div>
+                <div class="example"><strong>مثال:</strong> تليين النحاس للتصنيع.</div>
+                <div class="image-placeholder">
+<img src="images/29.gif" alt="صورة توضيحية لعملية التليين" onerror="handleImageError(this, 'fas fa-digging')">
+                    
+                </div>
+            </div>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>التقسية</h4>
+                    <span class="english-name">Quenching</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> تبريد المعدن المسخن بسرعة لزيادة صلادة.</div>
+                <div class="example"><strong>مثال:</strong> تقسية أدوات القطع.</div>
+                <div class="image-placeholder">
+<img src="images/30.gif" alt="صورة توضيحية لعملية التقسية" onerror="handleImageError(this, 'fas fa-digging')">
+
+                                    </div>
+            </div>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>التطبيع</h4>
+                    <span class="english-name">Normalizing</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> تسخين الفولاد ثم تبريده في الهواء لتحسين الخواص.</div>
+                <div class="example"><strong>مثال:</strong> معالجة أجزاء الآلات.</div>
+                <div class="image-placeholder">
+<img src="images/31.gif" alt="صورة توضيحية لعملية التطبيع" onerror="handleImageError(this, 'fas fa-digging')">
+                                   </div>
+            </div>
+        </section>
+
+        <section id="finishing" class="process-category">
+            <h2><span class="category-number">6</span> عمليات التشطيب (Finishing Processes)</h2>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>الطلاء</h4>
+                    <span class="english-name">Painting</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> تطبيق طبقة من الطلاء للحماية والتجميل.</div>
+                <div class="example"><strong>مثال:</strong> طلاء السيارات، الأثاث.</div>
+                <div class="image-placeholder">
+<img src="images/32.gif" alt="صورة توضيحية لعملية الطلاء" onerror="handleImageError(this, 'fas fa-digging')">
+                                   </div>
+            </div>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>التلميع</h4>
+                    <span class="english-name">Polishing</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> جعل السطح أملس ولامع باستخدام مواد كاشطة.</div>
+                <div class="example"><strong>مثال:</strong> تلميع المجوهرات، الأدوات.</div>
+                <div class="image-placeholder">
+<img src="images/33.gif" alt="صورة توضيحية لعملية التلميع" onerror="handleImageError(this, 'fas fa-digging')">
+                                   </div>
+            </div>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>الجلفنة</h4>
+                    <span class="english-name">Galvanizing</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> طلاء الحديد بالزنك للحماية من الصدأ.</div>
+                <div class="example"><strong>مثال:</strong> أنابيب المياه، الهياكل المعدنية.</div>
+                <div class="image-placeholder">
+<img src="images/34.gif" alt="صورة توضيحية لعملية الجلفنة" onerror="handleImageError(this, 'fas fa-digging')">
+                
+                </div>
+            </div>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>التأنود</h4>
+                    <span class="english-name">Anodizing</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> معالجة سطح الألمنيوم كهربائياً لتكوين طبقة أكسيد واقية.</div>
+                <div class="example"><strong>مثال:</strong> نوافذ الألمنيوم، الهواتف.</div>
+                <div class="image-placeholder">
+<img src="images/35.gif" alt="صورة توضيحية لعملية التأنود" onerror="handleImageError(this, 'fas fa-digging')">
+                  
+                </div>
+            </div>
+        </section>
+
+        <section id="additive" class="process-category">
+            <h2><span class="category-number">7</span> التصنيع بالإضافة (Additive Manufacturing)</h2>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>الطباعة ثلاثية الأبعاد</h4>
+                    <span class="english-name">3D Printing</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> بناء الأجسام طبقة طبقة باستخدام مواد مختلفة.</div>
+                <div class="example"><strong>مثال:</strong> النماذج الأولية، القوالب.</div>
+                <div class="image-placeholder">
+<img src="images/36.gif" alt="صورة توضيحية لعملية الطباعة ثلاثية الأبعاد" onerror="handleImageError(this, 'fas fa-digging')">
+                                   </div>
+            </div>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>نمذجة الترسب المنصهر</h4>
+                    <span class="english-name">FDM</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> طباعة باستخدام بلاستيك منصهر يترسب طبقة طبقة.</div>
+                <div class="example"><strong>مثال:</strong> قطع الغيار، النماذج.</div>
+                <div class="image-placeholder">
+<img src="images/37.gif" alt="صورة توضيحية لعملية نمذجة الترسب المنصهر" onerror="handleImageError(this, 'fas fa-digging')">
+                                    </div>
+            </div>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>التلبيد بالليزر</h4>
+                    <span class="english-name">SLS</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> استخدام ليزر لصهر مسحوق البلاستيك أو المعدن.</div>
+                <div class="example"><strong>مثال:</strong> القطع المعقدة، الأدوات الطبية.</div>
+                <div class="image-placeholder">
+<img src="images/38.gif" alt="صورة توضيحية لعملية التلبيد بالليزر" onerror="handleImageError(this, 'fas fa-digging')">
+                                    </div>
+            </div>
+        </section> 
+
+       
+
+        <section id="separation" class="process-category">
+            <h2><span class="category-number">8</span> عمليات الفصل (Separation Processes)</h2>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>التقطير</h4>
+                    <span class="english-name">Distillation</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> فصل السوائل بناءً على اختلاف درجات غليانها.</div>
+                <div class="example"><strong>مثال:</strong> تكرير النفط، صناعة الكحول.</div>
+                <div class="image-placeholder">
+<img src="images/39.gif" alt="صورة توضيحية لعملية التقطير" onerror="handleImageError(this, 'fas fa-digging')">
+                
+                </div>
+            </div>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>الترشيح</h4>
+                    <span class="english-name">Filtration</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> فصل الجزيئات الصلبة من السوائل باستخدام مرشح.</div>
+                <div class="example"><strong>مثال:</strong> تنقية المياه، صناعة الأدوية.</div>
+                <div class="image-placeholder">
+<img src="images/40.gif" alt="صورة توضيحية لعملية الترشيح" onerror="handleImageError(this, 'fas fa-digging')">
+                   
+                </div>
+            </div>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>الطرد المركزي</h4>
+                    <span class="english-name">Centrifugation</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> فصل المكونات حسب الكثافة باستخدام قوة الطرد المركزي.</div>
+                <div class="example"><strong>مثال:</strong> فصل مكونات الدم، معالجة الحليب.</div>
+                <div class="image-placeholder">
+<img src="images/41.png" alt="صورة توضيحية لعملية الطرد المركزي" onerror="handleImageError(this, 'fas fa-digging')">
+               
+                </div>
+            </div>
+        </section>
+
+        <section id="purification" class="process-category">
+            <h2><span class="category-number">9</span> عمليات التنقية (Purification Processes)</h2>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>التنقية بالتبلور</h4>
+                    <span class="english-name">Crystallization</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> تنقية المواد عن طريق تكوين بلورات نقية.</div>
+                <div class="example"><strong>مثال:</strong> تنقية السكر، صناعة الأدوية.</div>
+                <div class="image-placeholder">
+<img src="images/42.gif" alt="صورة توضيحية لعملية التنقية بالتبلور" onerror="handleImageError(this, 'fas fa-digging')">
+                                   </div>
+            </div>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>التنقية بالامتزاز</h4>
+                    <span class="english-name">Adsorption</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> تنقية السوائل أو الغازات باستخدام مواد مازة.</div>
+                <div class="example"><strong>مثال:</strong> تنقية المياه، تنقية الهواء.</div>
+                <div class="image-placeholder">
+<img src="images/43.gif" alt="صورة توضيحية لعملية التنقية بالامتزاز" onerror="handleImageError(this, 'fas fa-digging')">
+                                    </div>
+            </div>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>التنقية الكهربائية</h4>
+                    <span class="english-name">Electrorefining</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> تنقية المعادن باستخدام الخلايا الكهروكيميائية.</div>
+                <div class="example"><strong>مثال:</strong> تنقية النحاس، الفضة.</div>
+                <div class="image-placeholder">
+<img src="images/44.gif" alt="صورة توضيحية لعملية التنقية الكهربائية" onerror="handleImageError(this, 'fas fa-digging')">
+                                   </div>
+            </div>
+        </section>
+
+        <section id="thermal" class="process-category">
+            <h2><span class="category-number">10</span> عمليات حرارية (Thermal Processes)</h2>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>التجفيف</h4>
+                    <span class="english-name">Drying</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> إزالة الرطوبة من المواد باستخدام الحرارة.</div>
+                <div class="example"><strong>مثال:</strong> تجفيف الحبوب، صناعة الورق.</div>
+                <div class="image-placeholder">
+<img src="images/45.jpg" alt="صورة توضيحية لعملية التجفيف" onerror="handleImageError(this, 'fas fa-digging')">
+                                    </div>
+            </div>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>التبخير</h4>
+                    <span class="english-name">Evaporation</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> تركيز المحاليل بإزالة المذيب بالحرارة.</div>
+                <div class="example"><strong>مثال:</strong> صناعة الحليب المكثف، الأملاح.</div>
+                <div class="image-placeholder">
+<img src="images/46.gif" alt="صورة توضيحية لعملية التبخير" onerror="handleImageError(this, 'fas fa-digging')">
+                                   </div>
+            </div>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>التسامي</h4>
+                    <span class="english-name">Sublimation</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> تحويل المادة من الحالة الصلبة إلى الغازية مباشرة.</div>
+                <div class="example"><strong>مثال:</strong> تنقية اليود، تجفيد الأغذية.</div>
+                <div class="image-placeholder">
+<img src="images/47.gif" alt="صورة توضيحية لعملية التسامي" onerror="handleImageError(this, 'fas fa-digging')">
+                                   </div>
+            </div>
+        </section>
+
+        <section id="chemical" class="process-category">
+            <h2><span class="category-number">11</span> تفاعلات كيميائية (Chemical Reactions)</h2>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>البلمرة</h4>
+                    <span class="english-name">Polymerization</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> اتحاد الجزيئات الصغيرة لتكوين جزيئات كبيرة (بوليمرات).</div>
+                <div class="example"><strong>مثال:</strong> صناعة البلاستيك، المطاط الصناعي.</div>
+                <div class="image-placeholder">
+<img src="images/48.gif" alt="صورة توضيحية لعملية البلمرة" onerror="handleImageError(this, 'fas fa-digging')">
+                                   </div>
+            </div>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>التكسير</h4>
+                    <span class="english-name">Cracking</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> تكسير الجزيئات الكبيرة إلى جزيئات أصغر.</div>
+                <div class="example"><strong>مثال:</strong> تكرير النفط، صناعة البتروكيماويات.</div>
+                <div class="image-placeholder">
+<img src="images/49.gif" alt="صورة توضيحية لعملية التكسير" onerror="handleImageError(this, 'fas fa-digging')">
+                                  </div>
+            </div>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>الهدرجة</h4>
+                    <span class="english-name">Hydrogenation</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> إضافة الهيدروجين إلى المركبات غير المشبعة.</div>
+                <div class="example"><strong>مثال:</strong> صناعة السمن النباتي، تصلب الزيوت.</div>
+                <div class="image-placeholder">
+<img src="images/50.gif" alt="صورة توضيحية لعملية الهدرجة" onerror="handleImageError(this, 'fas fa-digging')">
+                                   </div>
+            </div>
+        </section>
+
+        <section id="transport" class="process-category">
+            <h2><span class="category-number">12</span> عمليات النقل (Transport Processes)</h2>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>النقل الهوائي</h4>
+                    <span class="english-name">Pneumatic Conveying</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> نقل المواد المسحوقة باستخدام تيار الهواء.</div>
+                <div class="example"><strong>مثال:</strong> نقل الأسمنت، الدقيق.</div>
+                <div class="image-placeholder">
+<img src="images/51.gif" alt="صورة توضيحية لعملية النقل الهوائي" onerror="handleImageError(this, 'fas fa-digging')">
+                                   </div>
+            </div>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>النقل بالسيور</h4>
+                    <span class="english-name">Belt Conveying</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> نقل المواد باستخدام سيور ناقلة.</div>
+                <div class="example"><strong>مثال:</strong> مناولة الفحم، المواد الغذائية.</div>
+                <div class="image-placeholder">
+<img src="images/52.gif" alt="صورة توضيحية لعملية النقل بالسيور" onerror="handleImageError(this, 'fas fa-digging')">
+                                   </div>
+            </div>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>المضخات</h4>
+                    <span class="english-name">Pumping</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> نقل السوائل باستخدام المضخات.</div>
+                <div class="example"><strong>مثال:</strong> ضخ المياه، المنتجات البترولية.</div>
+                <div class="image-placeholder">
+<img src="images/53.gif" alt="صورة توضيحية لعملية الضخ" onerror="handleImageError(this, 'fas fa-digging')">
+                                    </div>
+            </div>
+        </section>
+ <section id="digital" class="process-category">
+            <h2><span class="category-number">13</span> العمليات الرقمية (Digital Processes)</h2>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>التصميم بمساعدة الحاسوب</h4>
+                    <span class="english-name">CAD</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> استخدام برامج حاسوبية لتصميم المنتجات.</div>
+                <div class="example"><strong>مثال:</strong> تصميم السيارات، المباني.</div>
+                <div class="image-placeholder">
+<img src="images/54.gif" alt="صورة توضيحية للتصميم بمساعدة الحاسوب" onerror="handleImageError(this, 'fas fa-digging')">
+                                  </div>
+            </div>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>برمجة التحكم الرقمي</h4>
+                    <span class="english-name">CNC Programming</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> كتابة تعليمات تحكم الآلات باستخدام الحاسوب.</div>
+                <div class="example"><strong>مثال:</strong> تشغيل آلات الخراطة، التفريز.</div>
+                <div class="image-placeholder">
+<img src="images/55.gif" alt="صورة توضيحية لبرمجة التحكم الرقمي" onerror="handleImageError(this, 'fas fa-digging')">
+                                   </div>
+            </div>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>المحاكاة</h4>
+                    <span class="english-name">Simulation</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> محاكاة العمليات الصناعية على الحاسوب قبل التنفيذ.</div>
+                <div class="example"><strong>مثال:</strong> محاكاة خطوط الإنتاج، اختبار التصاميم.</div>
+                <div class="image-placeholder">
+<img src="images/56.gif" alt="صورة توضيحية لعملية المحاكاة" onerror="handleImageError(this, 'fas fa-digging')">
+                                   </div>
+            </div>
+        </section>
+
+        <section id="validation" class="process-category">
+            <h2><span class="category-number">14</span> عمليات التحقق (Validation Processes)</h2>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>مراقبة الجودة</h4>
+                    <span class="english-name">Quality Control</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> فحص المنتجات للتأكد من مطابقتها للمواصفات.</div>
+                <div class="example"><strong>مثال:</strong> فحص الأجهزة الإلكترونية، الأدوية.</div>
+                <div class="image-placeholder">
+<img src="images/57.gif" alt="صورة توضيحية لمراقبة الجودة" onerror="handleImageError(this, 'fas fa-digging')">
+                                   </div>
+            </div>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>الاختبار غير المتلف</h4>
+                    <span class="english-name">Non-Destructive Testing</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> فحص المواد دون إتلافها أو التأثير على خواصها.</div>
+                <div class="example"><strong>مثال:</strong> فحص اللحامات، الأنابيب.</div>
+                <div class="image-placeholder">
+<img src="images/58.gif" alt="صورة توضيحية للاختبار غير المتلف" onerror="handleImageError(this, 'fas fa-digging')">
+                                   </div>
+            </div>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>التفتيش البعدي</h4>
+                    <span class="english-name">Dimensional Inspection</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> قياس الأبعاد للتأكد من دقتها وفقاً للتصميم.</div>
+                <div class="example"><strong>مثال:</strong> فتحات التروس، ثقوب المحاور.</div>
+                <div class="image-placeholder">
+<img src="images/59.gif" alt="صورة توضيحية للتفتيش البعدي" onerror="handleImageError(this, 'fas fa-digging')">
+                                   </div>
+            </div>
+        </section>
+
+        <section id="storage" class="process-category">
+            <h2><span class="category-number">15</span> التخزين والتغليف (Storage & Packaging)</h2>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>التعبئة</h4>
+                    <span class="english-name">Packaging</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> وضع المنتجات في عبوات مناسبة للنقل والتخزين.</div>
+                <div class="example"><strong>مثال:</strong> تعبئة المواد الغذائية، الأدوية.</div>
+                <div class="image-placeholder">
+<img src="images/60.gif" alt="صورة توضيحية لعملية التعبئة" onerror="handleImageError(this, 'fas fa-digging')">
+                                  </div>
+            </div>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>التخزين الآلي</h4>
+                    <span class="english-name">Automated Storage</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> استخدام أنظمة آلية لتخزين واسترجاع المنتجات.</div>
+                <div class="example"><strong>مثال:</strong> مستودعات التجزئة، مراكز التوزيع.</div>
+                <div class="image-placeholder">
+<img src="images/61.gif" alt="صورة توضيحية للتخزين الآلي" onerror="handleImageError(this, 'fas fa-digging')">
+                    <i class="fas fa-robot"></i>
+                    <span>صورة توضيحية للتخزين الآلي</span>
+                </div>
+            </div>
+            
+            <div class="process-item">
+                <div class="process-name">
+                    <h4>إدارة المستودعات</h4>
+                    <span class="english-name">Warehouse Management</span>
+                </div>
+                <div class="definition"><strong>التعريف:</strong> تنظيم عمليات التخزين والجرد والتوزيع.</div>
+                <div class="example"><strong>مثال:</strong> مستودعات البضائع، مراكز اللوجستيات.</div>
+                <div class="image-placeholder">
+<img src="images/62.gif" alt="صورة توضيحية لإدارة المستودعات" onerror="handleImageError(this, 'fas fa-digging')">
+                    <i class="fas fa-pallet"></i>
+                    <span>صورة توضيحية لإدارة المستودعات</span>
+                </div>
+            </div>
+        </section>
+        
+     </div>
+
+     </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>عن الشركة</h3>
+                    <p>SmartCllr for manufactring services</p>
+                    <p>المستشار الذكي لخدمات التصنيع</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>معلومات الاتصال</h3>
+                    <div class="contact-info">
+                        <i class="fab fa-whatsapp"></i>
+                        <span>واتساب: +8615824215449</span>
+                    </div>
+                    <div class="contact-info">
+                        <i class="fab fa-weixin"></i>
+                        <span>وي شات: +8615824215449</span>
+                    </div>
+                    <div class="contact-info">
+                        <i class="fas fa-envelope"></i>
+                        <span>البريد: info@smartcllr.com</span>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>العنوان</h3>
+                    <p>الصين - نينغبو</p>
+                    <p>宁波市镇海区骆驼街道福业街75号轩大厦410</p>
+                    <p>Ningbo City, Zhenhai District, Luotuo Street, Fuye Street No. 75 Xuan bulding 410 room</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2023 الدليل الشامل للعمليات الصناعية - جميع الحقوق محفوظة</p>
+                <p>تم تصميم هذا الموقع لعرض التعريفات والأمثلة للعمليات الصناعية المختلفة</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // وظيفة البحث
+        document.getElementById('searchInput').addEventListener('keyup', function() {
+            const searchTerm = this.value.toLowerCase();
+            const processItems = document.querySelectorAll('.process-item');
+            let visibleCount = 0;
+            
+            processItems.forEach(item => {
+                const text = item.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    item.style.display = 'block';
+                    visibleCount++;
+                    
+                    // تمييز النص المطابق
+                    if (searchTerm) {
+                        const regex = new RegExp(searchTerm, 'gi');
+                        const newText = item.textContent.replace(regex, match => `<span class="highlight">${match}</span>`);
+                        item.innerHTML = newText;
+                    }
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+            
+            document.getElementById('processCount').textContent = `العمليات المعروضة: ${visibleCount} من أصل 62 عملية`;
+            
+            // إظهار رسالة عدم وجود نتائج
+            const noResults = document.getElementById('noResults');
+            if (visibleCount === 0 && searchTerm) {
+                noResults.style.display = 'block';
+            } else {
+                noResults.style.display = 'none';
+            }
+        });
+        
+        // إضافة تأثيرات عند التمرير
+        window.addEventListener('scroll', function() {
+            const categories = document.querySelectorAll('.process-category');
+            categories.forEach(category => {
+                const position = category.getBoundingClientRect();
+                if (position.top < window.innerHeight - 100) {
+                    category.style.opacity = 1;
+                    category.style.transform = 'translateY(0)';
+                }
+            });
+        });
+        
+        // تهيئة العناصر للتحريك
+        document.querySelectorAll('.process-category').forEach(category => {
+            category.style.opacity = 0;
+            category.style.transform = 'translateY(20px)';
+            category.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        });
+        
+        // تشغيل تأثيرات الظهور عند التحميل
+        window.addEventListener('load', function() {
+            document.querySelectorAll('.process-category').forEach((category, index) => {
+                setTimeout(() => {
+                    const position = category.getBoundingClientRect();
+                    if (position.top < window.innerHeight) {
+                        category.style.opacity = 1;
+                        category.style.transform = 'translateY(0)';
+                    }
+                }, index * 100);
+            });
+        });
+    </script>
+</body>
+</html>
